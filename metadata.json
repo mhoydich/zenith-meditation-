@@ -1,0 +1,5 @@
+{
+  "name": "Zenith AI Meditation",
+  "description": "A personalized meditation companion that generates serene imagery and tailored pre/post-meditation activities based on your mood and the time of day, powered by Gemini.",
+  "requestFramePermissions": []
+}
