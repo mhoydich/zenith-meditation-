@@ -30,7 +30,7 @@ const App: React.FC = () => {
       const data = await generateMeditationContent(mood.name, selectedTime.name);
       setMeditationData(data);
     } catch (err) {
-      setError('Sorry, we couldn\'t create your session. Please try again.');
+      setError('Sorry, we couldn\'t assemble your session. Please try again.');
       // Reset to mood selection on error
       setStep('MOOD_SELECTION');
     } finally {
@@ -62,8 +62,8 @@ const App: React.FC = () => {
       return (
         <div className="text-center text-white">
           <LoadingSpinner />
-          <p className="mt-4 text-lg">Crafting your personal escape...</p>
-          <p className="text-sm text-gray-400">This may take a moment.</p>
+          <p className="mt-4 text-2xl font-heading tracking-wider">Calibrating Wellness Matrix...</p>
+          <p className="text-sm text-zinc-400 font-mono">GENERATING VISUALS</p>
         </div>
       );
     }
@@ -80,11 +80,11 @@ const App: React.FC = () => {
   };
 
   return (
-    <div className="bg-gray-900 text-white min-h-screen flex flex-col items-center justify-center transition-colors duration-500">
+    <div className="custom-bg text-white min-h-screen flex flex-col items-center justify-center transition-colors duration-500">
       {error && (
-        <div className="absolute top-4 bg-red-500 text-white p-3 rounded-lg shadow-lg animate-fade-in-down">
-          {error}
-          <button onClick={() => setError(null)} className="ml-4 font-bold">X</button>
+        <div className="absolute top-4 bg-zinc-800 border border-red-500 text-white p-3 rounded-md shadow-lg animate-fade-in flex items-center space-x-4">
+          <span>{error}</span>
+          <button onClick={() => setError(null)} className="font-bold text-red-500 hover:text-red-400">X</button>
         </div>
       )}
       {!(step === 'MEDITATION' && meditationData) && (

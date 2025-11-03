@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
   <head>
@@ -9,10 +8,58 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
     <style>
       body {
         font-family: 'Inter', sans-serif;
+        background-color: #111111;
+      }
+      h1, h2, h3, .font-heading {
+        font-family: 'Bebas Neue', sans-serif;
+        letter-spacing: 0.05em;
+      }
+      .font-mono {
+        font-family: 'Roboto Mono', monospace;
+      }
+      .custom-bg {
+        background-color: #111111;
+        background-image: 
+          radial-gradient(circle at center, rgba(255, 191, 0, 0.05) 0%, transparent 40%),
+          linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+        background-size: 100% 100%, 40px 40px, 40px 40px;
+      }
+      /* Ken Burns Effect for background image */
+      @keyframes kenburns {
+        0% { transform: scale(1.05) translateX(-1%) translateY(1%); }
+        50% { transform: scale(1.15) translateX(1%) translateY(-1%); }
+        100% { transform: scale(1.05) translateX(-1%) translateY(1%); }
+      }
+      .animate-kenburns {
+        animation: kenburns 40s ease-in-out infinite;
+      }
+
+      /* Breathing Animation circles */
+      @keyframes breath-in {
+        from { transform: scale(0.7); opacity: 0.5; }
+        to { transform: scale(1); opacity: 1; }
+      }
+      @keyframes breath-hold {
+        from { transform: scale(1); opacity: 1; }
+        to { transform: scale(1); opacity: 1; }
+      }
+      @keyframes breath-out {
+        from { transform: scale(1); opacity: 1; }
+        to { transform: scale(0.7); opacity: 0.5; }
+      }
+      
+      /* General fade-in for smoother transitions */
+      @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+      .animate-fade-in {
+        animation: fadeIn 0.5s ease-in-out forwards;
       }
     </style>
   <script type="importmap">
@@ -26,7 +73,7 @@
 }
 </script>
 </head>
-  <body class="bg-gray-900">
+  <body class="bg-zinc-900">
     <div id="root"></div>
   </body>
 </html>
